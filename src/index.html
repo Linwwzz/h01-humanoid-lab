@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050f1a"><title>H-01 · 人形机器人仿真实验室 | HUMANOID LAB</title>
+<style>/*CSS*/</style></head>
+<body>
+<div class="lab">
+<header>
+ <div class="brand"><svg viewBox="0 0 56 34" aria-hidden="true"><path d="M11 2h14l-4.3 11Q25 10 35 11l-4 7Q17 17 13.3 31H0zM42 2h14L44 31H30l4.4-11q-5.3 3-13.4 2l4-7q12 1 17-13Z" fill="currentColor"/></svg><span>HUMANOID LAB</span></div>
+ <h1>人形机器人仿真实验室</h1>
+ <div class="sys"><i></i><span id="status">初始化</span></div><span class="version">V1.0</span>
+ <button id="help" class="ico" aria-label="操作指南" title="操作指南（?）" data-icon="help"></button>
+ <button id="full" class="ico" aria-label="进入全屏" title="进入全屏（F）" data-icon="full"></button>
+</header>
+<aside id="library">
+ <h2><i data-icon="layers"></i>动作库</h2>
+ <div id="clips"></div>
+</aside>
+<main id="stage">
+ <canvas id="viewer" tabindex="0" aria-label="H-01 三维人形机器人，划动旋转，滚轮缩放，点击部位选择关节"></canvas>
+ <div id="identity"><strong>H-01</strong><span>26 DOF <em>/</em> <b>运动学仿真</b></span></div>
+ <div id="modes"><button id="body" aria-pressed="true"><i data-icon="cube"></i>实体</button><button id="bones" aria-pressed="false"><i data-icon="bone"></i>骨骼</button></div>
+ <svg id="axis" aria-hidden="true" viewBox="0 0 110 110"></svg>
+ <div id="viewtools" class="tray">
+  <button id="camera" data-icon="camera" class="ico" title="视角与快照" aria-label="视角与快照" aria-expanded="false"></button>
+  <button id="fit" data-icon="fit" class="ico" title="恢复视角（R）" aria-label="恢复视角"></button>
+  <button id="minus" data-icon="minus" class="ico" title="缩小" aria-label="缩小"></button>
+  <button id="plus" data-icon="plus" class="ico" title="放大" aria-label="放大"></button>
+  <div class="menu" id="views" hidden>
+    <button data-view="front">正视</button><button data-view="side">侧视</button><button data-view="back">后视</button><button data-view="top">俯视</button><button data-view="focus">关节特写</button><button data-view="save">保存快照</button>
+  </div>
+ </div>
+ <div id="hint" role="status" hidden></div><div id="loading"><div class="loader"></div>正在装配 H-01</div>
+</main>
+<aside id="tuning">
+ <h2><i data-icon="tune"></i>关节控制<button id="reset" title="恢复当前预设的全部关节，并返回起点" aria-label="重置" type="button"><i data-icon="reset"></i>重置</button></h2>
+ <div class="controls">
+  <label id="partSelect"><i data-icon="user"></i><select id="part" aria-label="选择身体部位"></select><i data-icon="down"></i></label>
+  <div id="sliders"></div>
+ </div>
+ <div id="telemetry"><h2><i data-icon="pulse"></i>实时角度</h2>
+  <div id="chart"><canvas id="signal" aria-label="最近六秒关节角度变化曲线"></canvas></div>
+  <div class="legend"><span id="line0"></span><span id="line1"></span></div>
+ </div>
+</aside>
+<footer>
+ <div class="playback">
+ <button class="ico" id="prev" aria-label="上一个动作" title="上一个动作" data-icon="prev"></button>
+ <button class="ico" id="play" aria-label="暂停" title="暂停（空格）" data-icon="pause"></button>
+ <button class="ico" id="next" aria-label="下一个动作" title="下一个动作" data-icon="next"></button>
+ <button class="ico" id="repeat" aria-pressed="true" aria-label="循环播放" title="循环播放已开启" data-icon="repeat"></button>
+ </div>
+ <div class="times"><span id="time">00:00.00</span><span>/</span><span id="total">00:06.00</span></div>
+ <div id="scrub"><div id="ticks"></div><div id="played"></div><div id="handle"></div><input id="timeline" type="range" min="0" max="6000" step="1" value="0" aria-label="动作时间轴"></div>
+ <label class="selectSpeed"><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><i data-icon="down"></i></label>
+ <div class="downloads"><button id="export" aria-expanded="false" title="导出动作数据"><i data-icon="export"></i>导出动作</button><div class="menu" id="exportMenu" hidden><button id="motionCSV">预设动作 · CSV</button><button id="poseCSV">当前姿态 · CSV</button></div></div>
+</footer>
+</div>
+<dialog id="guide">
+ <h2>操作指南<button class="ico" id="closeHelp" data-icon="close" aria-label="关闭"></button></h2>
+ <p>H-01 是一台 26 自由度虚拟人形机器人。此版本演示运动学和关节轨迹，尚未模拟动力学、负载或碰撞。</p>
+ <dl>
+  <dt>观察模型</dt><dd>左键拖动旋转，滚轮缩放，右键拖动平移。触屏支持单指旋转、双指缩放和平移。点相机可选择视角或保存快照。</dd>
+  <dt>调整关节</dt><dd>点击模型部位，或在右侧选择部位。拖动滑块或输入角度会暂停预设，支持分别调整 26 个关节。双击模型局部可看特写。</dd>
+  <dt>播放与重置</dt><dd>拖动时间轴逐帧查看。继续播放时平滑返回预设，重置会清除手动姿态并回到动作起点。右下角可导出预设轨迹或当前姿态。</dd>
+  <dt>实时角度</dt><dd>曲线显示两个关节最近 6 秒的变化。切换动作时先显示该预设的轨迹，再随播放更新。点击滑块可切换跟踪关节。角度以模型自身的左右为准。</dd>
+ </dl>
+ <div class="keys"><span><kbd>空格</kbd> 播放 / 暂停</span><span><kbd>R</kbd> 恢复视角</span><span><kbd>B</kbd> 骨骼</span><span><kbd>F</kbd> 全屏</span></div>
+</dialog>
+<script>/*APP*/</script></body></html>

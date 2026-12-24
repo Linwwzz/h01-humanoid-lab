@@ -1,0 +1,9 @@
+{
+  "name": "h01-humanoid-lab",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "build": "tsc --noEmit && node build.mjs" },
+  "dependencies": { "three": "0.179.1" },
+  "devDependencies": { "typescript": "5.9.3", "esbuild": "0.25.10", "@types/three": "0.179.0" }
+}
